@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger House - Hambúrgueres Artesanais</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Menu Fixo -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hamburger"></i>
+                <span>Burger House</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Hero -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">O Hambúrguer Perfeito Para Sua Fome</h1>
+            <p class="hero-subtitle">Hambúrgueres artesanais feitos com ingredientes selecionados</p>
+            <div class="hero-buttons">
+                <a href="#cardapio" class="btn btn-primary">Ver Cardápio</a>
+                <a href="#cardapio" class="btn btn-secondary">Fazer Pedido</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós</h2>
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <p>Bem-vindo à <strong>Burger House</strong>, onde a paixão por hambúrgueres artesanais se encontra com ingredientes de primeira qualidade!</p>
+                    <p>Desde 2020, nossa missão é proporcionar uma experiência gastronômica única, combinando carnes selecionadas, pães frescos assados diariamente e molhos especiais preparados com receitas exclusivas.</p>
+                    <p>Cada hambúrguer é cuidadosamente preparado por nossa equipe de chefs experientes, garantindo sabor, qualidade e aquele toque especial que só a Burger House oferece.</p>
+                    <p>Venha nos visitar e descubra por que somos a hamburgueria favorita da cidade!</p>
+                </div>
+                <div class="sobre-image">
+                    <i class="fas fa-utensils"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Cardápio -->
+    <section class="cardapio" id="cardapio">
+        <div class="container">
+            <h2 class="section-title">Nosso Cardápio</h2>
+            
+            <!-- Filtros de Categoria -->
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="todos">Todos</button>
+                <button class="filter-btn" data-category="hamburguer">Hambúrgueres</button>
+                <button class="filter-btn" data-category="combo">Combos</button>
+                <button class="filter-btn" data-category="acompanhamento">Acompanhamentos</button>
+                <button class="filter-btn" data-category="bebida">Bebidas</button>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Modal do Carrinho -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seu Carrinho</h3>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <h4>Total: <span id="cartTotal">R$ 0,00</span></h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="closeCartBtn">Continuar Comprando</button>
+                <button class="btn btn-primary" id="checkoutBtn">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Checkout -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Finalizar Pedido</h3>
+                <button class="close-btn" id="closeCheckout">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endereco">Endereço Completo *</label>
+                        <textarea id="endereco" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="pagamento">Forma de Pagamento *</label>
+                        <select id="pagamento" required>
+                            <option value="">Selecione...</option>
+                            <option value="dinheiro">Dinheiro</option>
+                            <option value="cartao">Cartão de Crédito</option>
+                            <option value="debito">Cartão de Débito</option>
+                            <option value="pix">PIX</option>
+                        </select>
+                    </div>
+                    <div class="checkout-total">
+                        <h4>Total do Pedido: <span id="checkoutTotal">R$ 0,00</span></h4>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Confirmar Pedido</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content modal-small">
+            <div class="modal-body text-center">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h3>Pedido Confirmado!</h3>
+                <p>Seu pedido foi recebido com sucesso e está sendo preparado.</p>
+                <p>Em breve entraremos em contato para confirmar a entrega.</p>
+                <button class="btn btn-primary" id="closeConfirm">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção Contato -->
+    <section class="contato" id="contato">
+        <div class="container">
+            <h2 class="section-title">Contato</h2>
+            <div class="contato-grid">
+                <div class="contato-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h4>WhatsApp</h4>
+                    <p>(11) 99999-9999</p>
+                </div>
+                <div class="contato-card">
+                    <i class="fab fa-instagram"></i>
+                    <h4>Instagram</h4>
+                    <p>@burgerhouse</p>
+                </div>
+                <div class="contato-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Endereço</h4>
+                    <p>Rua dos Hambúrgueres, 123<br>São Paulo - SP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Burger House. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
